@@ -132,13 +132,11 @@ main {
 }
 
 .brand {
-  gap: 13px;
   font-size: 1.3rem;
   font-weight: 650;
   letter-spacing: -.05em;
 }
 
-.monogram { width: 38px; transform: skewX(-12deg); }
 .site-nav {
   display: flex;
   align-items: center;
@@ -828,8 +826,8 @@ html:has(.zoom-dialog[open]) { overflow: hidden; }
   body::before { background-size: 32px 32px, 32px 32px, auto; }
   .particle-background { opacity: .34; }
   .top-banner { gap: 12px; padding-inline: max(16px, 4.6vw); }
-  .brand span, .linkedin-link::before { display: none; }
-  .monogram { width: clamp(28px, 8vw, 34px); }
+  .brand { font-size: clamp(.95rem, 3.5vw, 1.3rem); line-height: 1.1; }
+  .linkedin-link::before { display: none; }
   .site-nav { gap: clamp(10px, 3.8vw, 26px); font-size: clamp(.83rem, 3.5vw, .96rem); }
   .linkedin-logo { width: 18px; height: 18px; }
   .section-label { font-size: .75rem; gap: 12px; }
