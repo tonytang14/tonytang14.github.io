@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 670" fill="none" stroke="#3f83ba">
+  <defs>
+    <path id="cross" d="M-9 0H9M0-9V9"/>
+    <path id="tick" d="M-140 0h9"/>
+    <g id="ticks">
+      <use href="#tick"/>
+      <use href="#tick" transform="rotate(5)"/>
+      <use href="#tick" transform="rotate(10)"/>
+      <use href="#tick" transform="rotate(15)"/>
+      <use href="#tick" transform="rotate(20)"/>
+      <use href="#tick" transform="rotate(25)"/>
+      <path d="M-150 0h26"/>
+    </g>
+    <marker id="arrow" orient="auto-start-reverse" refX="9" refY="2" markerWidth="10" markerHeight="4" markerUnits="userSpaceOnUse">
+      <path fill="#3f83ba" stroke="none" d="M0 0 10 2 0 4 2 2Z"/>
+    </marker>
+  </defs>
+  <g opacity=".74" stroke-width=".9">
+    <g transform="translate(214 184)">
+      <circle r="140"/>
+      <circle r="125" stroke-dasharray="5 5"/>
+      <circle r="102"/>
+      <circle r="98" stroke-width=".5"/>
+      <circle r="66" stroke-dasharray="18 4 2 4"/>
+      <use href="#ticks"/>
+      <use href="#ticks" transform="rotate(30)"/>
+      <use href="#ticks" transform="rotate(60)"/>
+      <use href="#ticks" transform="rotate(90)"/>
+      <path d="M-184 0H155M0-168V140" stroke-dasharray="28 5 3 5"/>
+      <path d="M-159-133 110 92M-166 96 114-66" stroke-width=".7"/>
+      <path d="M-147 84.8A170 170 0 0 1-130-109" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    </g>
+    <use href="#cross" x="74" y="184"/>
+    <use href="#cross" x="214" y="44"/>
+    <path d="M474 87H607M467 584H607M585 68V603M366 192H616" stroke-width=".65"/>
+    <path d="M585 87V584" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M490 215H600M536 58V341" stroke-dasharray="18 4 2 4"/>
+    <use href="#cross" x="585" y="215"/>
+    <path d="M95 454V625M385 533V625M72 599H431M64 548H314" stroke-width=".7"/>
+    <path d="M95 599H385" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M76 455H227L46 636M154 522V626" stroke-dasharray="20 4 2 4"/>
+    <use href="#cross" x="95" y="548"/>
+    <use href="#cross" x="154" y="599"/>
+  </g>
+</svg>

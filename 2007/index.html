@@ -5,16 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Design and Manufacturing I | Tony Tang Portfolio</title>
   <link rel="icon" href="../assets/logo.png?v=7" type="image/png">
+  <link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/styles.css">
 </head>
-<body class="has-particle-background has-detail-sidebar">
+<body class="has-particle-background">
   <canvas class="particle-background" aria-hidden="true"></canvas>
   <div class="site-shell">
     <header class="top-banner" aria-label="Portfolio navigation">
-      <a class="brand" href="../index.html">Tony Tang</a>
+      <a class="brand" href="../index.html" aria-label="Tony Tang">
+        <svg class="monogram" viewBox="0 0 44 32" aria-hidden="true" fill="currentColor">
+          <path d="M1 2h20v6h-7v22H8V8H1zm22 0h20v6h-7v22h-6V8h-7z"/>
+        </svg>
+        <span>Tony Tang</span>
+      </a>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="../index.html">About Me</a>
-        <a href="../projects/index.html">Projects</a>
+        <a href="../projects/index.html" aria-current="location">Projects</a>
         <a href="../resume/index.html">Resume</a>
         <a href="../contact/index.html">Contact</a>
         <a
@@ -31,24 +37,21 @@
       </nav>
     </header>
 
-    <aside class="detail-section-nav" aria-label="Page sections">
-      <nav>
-        <a href="#overview">Overview</a>
-        <a href="#strategies-and-concepts" class="detail-section-nav__multiline">
-          <span>Strategies &amp;</span>
-          <span>Concepts</span>
-        </a>
-        <a href="#modules">Modules</a>
-        <a href="#results">Results</a>
-      </nav>
-    </aside>
-
     <main class="project-detail-main">
-      <section class="project-detail-section project-detail-full project-detail-2007" aria-labelledby="project-title">
-        <h1 id="project-title">Design and Manufacturing I</h1>
-        <div class="project-hero-photo project-hero-photo--compact">
-          <img src="../projects/2.007/final close.png" alt="Final closed view of the 2.007 robot">
+      <section class="project-detail-section" aria-labelledby="project-title">
+        <a href="../projects/index.html" class="text-link project-back"><span class="arrow arrow-back" aria-hidden="true"></span> Projects</a>
+        <div class="project-intro">
+          <h1 id="project-title">Design and Manufacturing I</h1>
+          <div class="project-hero-photo">
+            <img src="../projects/2.007/final close.png" width="667" height="713" alt="Final closed view of the 2.007 robot">
+          </div>
         </div>
+        <nav class="detail-section-nav" aria-label="Page sections">
+          <a href="#overview">Overview</a>
+          <a href="#strategies-and-concepts">Strategies &amp; Concepts</a>
+          <a href="#modules">Modules</a>
+          <a href="#results">Results</a>
+        </nav>
         <div class="detail-heading-frame">
           <h2 id="overview" class="detail-section-heading">Overview</h2>
         </div>
@@ -59,7 +62,10 @@
               engineer by combining analysis, experimentation, measurement, and
               synthesis. The course builds both technical competence and confidence
               through a semester-long robot design challenge, with this year's
-              competition themed around the musical Wicked. It develops skills in
+              competition themed around the musical Wicked.
+            </p>
+            <p>
+              It develops skills in
               idea generation, estimation, concept selection, visual thinking,
               computer-aided design (CAD), mechanism design, machine elements, basic
               electronics, technical communication, and engineering ethics. The
@@ -77,13 +83,13 @@
             </ul>
           </div>
           <div class="detail-image-stack" aria-label="Project images">
-            <img src="../projects/2.007/design.png" alt="Design process flowchart from requirements to robot">
+            <img loading="lazy" src="../projects/2.007/design.png" width="1015" height="818" alt="Design process flowchart from requirements to robot">
           </div>
         </div>
-        <div class="detail-heading-frame detail-heading-spaced">
+        <div class="detail-heading-frame">
           <h2 id="strategies-and-concepts" class="detail-section-heading">Strategies and Concepts</h2>
         </div>
-        <div class="project-detail-content detail-followup">
+        <div class="project-detail-content">
           <div class="detail-copy">
             <p>
               Points are scored on a two-level game board, with the robot completing
@@ -92,7 +98,10 @@
               using a Pugh chart, I chose to focus on pulling the head and flipping the
               levers. This approach offered the greatest scoring potential while
               minimizing the complexity of the mechanisms required, with an estimated
-              total score of 374 points. I then developed multiple concepts for the
+              total score of 374 points.
+            </p>
+            <p>
+              I then developed multiple concepts for the
               head-pulling and lever-flipping mechanism and used another Pugh chart to
               select Concept 3*, which uses a hook to grab the head and a latch system
               to engage the levers.
@@ -106,10 +115,10 @@
           </div>
           <div class="detail-image-stack" aria-label="Strategies and concepts media">
             <div class="game-board-frame">
-              <img src="../projects/2.007/game board.png" alt="Two-level Wicked-themed 2.007 competition game board">
+              <img loading="lazy" src="../projects/2.007/game board.png" width="410" height="342" alt="Two-level Wicked-themed 2.007 competition game board">
             </div>
             <a
-              class="detail-download-link"
+              class="button button-outline detail-download-link"
               href="../projects/2.007/2.007 Contest Rules Spring 2025 V4.pdf"
               target="_blank"
               rel="noopener noreferrer"
@@ -121,39 +130,23 @@
         <div class="detail-pdf-row" aria-label="Strategy and concept Pugh charts">
           <figure class="detail-pdf-panel">
             <figcaption class="detail-pdf-label">Strategy</figcaption>
-            <div class="pdf-embed-wrap">
-              <iframe src="../projects/2.007/strategy.pdf#page=1&view=FitH&navpanes=0" title="Strategy Pugh chart" loading="lazy"></iframe>
-              <button
-                type="button"
-                class="pdf-zoom-trigger"
-                data-pdf-src="../projects/2.007/strategy.pdf"
-                data-pdf-title="Strategy Pugh chart"
-                aria-label="View Strategy PDF fullscreen"
-              >
-                Click to zoom
-              </button>
-            </div>
+            <a class="pdf-preview pdf-zoom-trigger" href="../projects/2.007/strategy.pdf" target="_blank" rel="noopener noreferrer">
+              <img src="../assets/previews/strategy.jpg" width="1400" height="1754" alt="Strategy Pugh chart" loading="lazy">
+              <span class="preview-caption">Preview Strategy <span class="arrow" aria-hidden="true"></span></span>
+            </a>
           </figure>
           <figure class="detail-pdf-panel">
             <figcaption class="detail-pdf-label">Concept</figcaption>
-            <div class="pdf-embed-wrap">
-              <iframe src="../projects/2.007/concept.pdf#page=1&view=FitH&navpanes=0" title="Concept Pugh chart" loading="lazy"></iframe>
-              <button
-                type="button"
-                class="pdf-zoom-trigger"
-                data-pdf-src="../projects/2.007/concept.pdf"
-                data-pdf-title="Concept Pugh chart"
-                aria-label="View Concept PDF fullscreen"
-              >
-                Click to zoom
-              </button>
-            </div>
+            <a class="pdf-preview pdf-zoom-trigger" href="../projects/2.007/concept.pdf" target="_blank" rel="noopener noreferrer">
+              <img src="../assets/previews/concept.jpg" width="1400" height="1754" alt="Concept Pugh chart" loading="lazy">
+              <span class="preview-caption">Preview Concept <span class="arrow" aria-hidden="true"></span></span>
+            </a>
           </figure>
         </div>
-        <div class="detail-heading-frame detail-heading-spaced">
+        <div class="detail-heading-frame">
           <h2 id="modules" class="detail-section-heading">Modules</h2>
         </div>
-        <div class="detail-copy thermo-copy">
+        <div class="detail-copy prose">
           <p>
             The most critical module (MCM) was the lever-flipping mechanism, since it
             was the robot's primary means of scoring points. I selected a
@@ -182,18 +175,10 @@
         </div>
         <div class="mcm-media-grid" aria-label="MCM module media">
           <div class="mcm-media-pdf">
-            <div class="pdf-embed-wrap" data-pdf-preview-label="Preview MCM Notes">
-              <iframe src="../projects/2.007/MCM.pdf#page=1&view=FitH&navpanes=0" title="MCM design notes" loading="lazy"></iframe>
-              <button
-                type="button"
-                class="pdf-zoom-trigger"
-                data-pdf-src="../projects/2.007/MCM.pdf"
-                data-pdf-title="MCM design notes"
-                aria-label="View MCM PDF fullscreen"
-              >
-                Click to zoom
-              </button>
-            </div>
+            <a class="pdf-preview pdf-zoom-trigger" href="../projects/2.007/MCM.pdf" target="_blank" rel="noopener noreferrer">
+              <img src="../assets/previews/mcm.jpg" width="1400" height="1754" alt="MCM design notes" loading="lazy">
+              <span class="preview-caption">Preview MCM Notes <span class="arrow" aria-hidden="true"></span></span>
+            </a>
           </div>
           <div class="mcm-media-stack">
             <div class="video-media-frame">
@@ -202,14 +187,14 @@
                 poster="../projects/2.007/MCM-poster.jpg"
                 controls
                 playsinline
-                preload="metadata"
+                preload="none"
                 aria-label="MCM mechanism video"
               ></video>
             </div>
-            <img src="../projects/2.007/MCM.png" alt="Most critical module lever-flipping mechanism">
+            <img loading="lazy" src="../projects/2.007/MCM.png" width="951" height="637" alt="Most critical module lever-flipping mechanism">
           </div>
         </div>
-        <div class="detail-copy thermo-copy">
+        <div class="detail-copy prose">
           <p>
             To pull the Oz head, I designed a winch-and-hook mechanism that allows the
             robot to engage the head from underneath. Using the known coefficient of
@@ -222,18 +207,10 @@
         </div>
         <div class="pdf-video-grid" aria-label="Hook mechanism media">
           <div class="pdf-video-grid__pdf">
-            <div class="pdf-embed-wrap" data-pdf-preview-label="Preview Hook Notes">
-              <iframe src="../projects/2.007/Hook.pdf#page=1&view=FitH&navpanes=0" title="Hook mechanism design notes" loading="lazy"></iframe>
-              <button
-                type="button"
-                class="pdf-zoom-trigger"
-                data-pdf-src="../projects/2.007/Hook.pdf"
-                data-pdf-title="Hook mechanism design notes"
-                aria-label="View Hook PDF fullscreen"
-              >
-                Click to zoom
-              </button>
-            </div>
+            <a class="pdf-preview pdf-zoom-trigger" href="../projects/2.007/Hook.pdf" target="_blank" rel="noopener noreferrer">
+              <img src="../assets/previews/hook.jpg" width="1400" height="1838" alt="Hook mechanism design notes" loading="lazy">
+              <span class="preview-caption">Preview Hook Notes <span class="arrow" aria-hidden="true"></span></span>
+            </a>
           </div>
           <div class="pdf-video-grid__video">
             <div class="video-media-frame">
@@ -242,16 +219,16 @@
                 poster="../projects/2.007/Hook-poster.jpg"
                 controls
                 playsinline
-                preload="metadata"
+                preload="none"
                 aria-label="Hook mechanism video"
               ></video>
             </div>
           </div>
         </div>
-        <div class="detail-heading-frame detail-heading-spaced">
+        <div class="detail-heading-frame">
           <h2 id="results" class="detail-section-heading">Results</h2>
         </div>
-        <div class="project-detail-content detail-followup">
+        <div class="project-detail-content">
           <div class="detail-copy">
             <p>
               My robot competed against other designs across multiple rounds and
@@ -262,26 +239,23 @@
             </p>
           </div>
           <div class="detail-image-stack" aria-label="Results images">
-            <img src="../projects/2.007/trophy.png" alt="Magic Broom Prize trophy">
+            <img loading="lazy" src="../projects/2.007/trophy.png" width="667" height="615" alt="Magic Broom Prize trophy">
           </div>
         </div>
       </section>
+      <nav class="project-pagination" aria-label="Project navigation">
+        <a href="../projects/index.html" class="text-link"><span class="arrow arrow-back" aria-hidden="true"></span> Projects</a>
+        <a href="../sintef/index.html" class="text-link" rel="next">SINTEF Ocean <span class="arrow" aria-hidden="true"></span></a>
+      </nav>
     </main>
   </div>
-  <div class="pdf-zoom-modal" hidden aria-hidden="true">
-    <div class="pdf-zoom-backdrop" data-pdf-close></div>
-    <div class="pdf-zoom-dialog" role="dialog" aria-modal="true" aria-label="Fullscreen PDF">
-      <button type="button" class="pdf-zoom-close" data-pdf-close aria-label="Close fullscreen PDF">&times;</button>
-      <iframe class="pdf-zoom-modal-frame" src="" title=""></iframe>
-    </div>
-  </div>
+  <dialog class="zoom-dialog pdf-zoom-dialog" aria-label="Fullscreen PDF">
+    <button type="button" class="zoom-close" aria-label="Close fullscreen PDF" autofocus>&times;</button>
+    <a class="text-link zoom-open" target="_blank" rel="noopener noreferrer"></a>
+    <iframe title="Fullscreen PDF"></iframe>
+  </dialog>
+  <script src="../js/site.js"></script>
   <script src="../js/particles.js"></script>
-  <script src="../js/pdf-embed.js"></script>
-  <script src="../js/pdf-zoom.js"></script>
-  <script>
-    if (window.location.pathname.endsWith("/index.html")) {
-      window.history.replaceState(null, "", window.location.pathname.slice(0, -"/index.html".length) + "/");
-    }
-  </script>
+  <script src="../js/zoom.js"></script>
 </body>
 </html>

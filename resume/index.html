@@ -5,17 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Resume | Tony Tang Portfolio</title>
   <link rel="icon" href="../assets/logo.png?v=7" type="image/png">
+  <link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body class="has-particle-background">
   <canvas class="particle-background" aria-hidden="true"></canvas>
   <div class="site-shell">
     <header class="top-banner" aria-label="Portfolio navigation">
-      <a class="brand" href="../index.html">Tony Tang</a>
+      <a class="brand" href="../index.html" aria-label="Tony Tang">
+        <svg class="monogram" viewBox="0 0 44 32" aria-hidden="true" fill="currentColor">
+          <path d="M1 2h20v6h-7v22H8V8H1zm22 0h20v6h-7v22h-6V8h-7z"/>
+        </svg>
+        <span>Tony Tang</span>
+      </a>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="../index.html">About Me</a>
         <a href="../projects/index.html">Projects</a>
-        <a href="index.html">Resume</a>
+        <a href="index.html" aria-current="page">Resume</a>
         <a href="../contact/index.html">Contact</a>
         <a
           class="linkedin-link"
@@ -31,37 +37,28 @@
       </nav>
     </header>
 
-    <main class="projects-main">
+    <main class="resume-main">
       <section class="resume-section" aria-labelledby="resume-heading">
         <header class="section-header">
-          <h2 id="resume-heading">Resume</h2>
+          <h1 id="resume-heading">Resume</h1>
+          <a
+            class="button button-primary resume-download-link"
+            href="../assets/Resume_TonyTang.pdf?v=2"
+            download
+          >
+            Download Resume <span class="arrow arrow-down" aria-hidden="true"></span>
+          </a>
         </header>
         <figure class="resume-pdf-panel">
-          <div class="pdf-embed-wrap resume-pdf-embed" data-pdf-preview-label="Preview Resume">
-            <iframe
-              src="../assets/Resume_TonyTang.pdf?v=2#page=1&view=FitH&navpanes=0"
-              title="Tony Tang resume"
-              loading="lazy"
-            ></iframe>
-          </div>
+          <a class="pdf-preview" href="../assets/Resume_TonyTang.pdf?v=2" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/previews/resume.jpg" width="1530" height="1980" alt="Tony Tang resume">
+            <span class="preview-caption">Preview Resume <span class="arrow" aria-hidden="true"></span></span>
+          </a>
         </figure>
-        <a
-          class="detail-download-link resume-download-link"
-          href="../assets/Resume_TonyTang.pdf?v=2"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Download Resume
-        </a>
       </section>
     </main>
   </div>
+  <script src="../js/site.js"></script>
   <script src="../js/particles.js"></script>
-  <script src="../js/pdf-embed.js"></script>
-  <script>
-    if (window.location.pathname.endsWith("/index.html")) {
-      window.history.replaceState(null, "", window.location.pathname.slice(0, -"/index.html".length) + "/");
-    }
-  </script>
 </body>
 </html>

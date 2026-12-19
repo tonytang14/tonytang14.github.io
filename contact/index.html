@@ -5,13 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Contact | Tony Tang Portfolio</title>
   <link rel="icon" href="../assets/logo.png?v=7" type="image/png">
+  <link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body class="has-particle-background">
   <canvas class="particle-background" aria-hidden="true"></canvas>
   <div class="site-shell">
     <header class="top-banner" aria-label="Portfolio navigation">
-      <a class="brand" href="../index.html">Tony Tang</a>
+      <a class="brand" href="../index.html" aria-label="Tony Tang">
+        <svg class="monogram" viewBox="0 0 44 32" aria-hidden="true" fill="currentColor">
+          <path d="M1 2h20v6h-7v22H8V8H1zm22 0h20v6h-7v22h-6V8h-7z"/>
+        </svg>
+        <span>Tony Tang</span>
+      </a>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="../index.html">About Me</a>
         <a href="../projects/index.html">Projects</a>
@@ -31,21 +37,21 @@
       </nav>
     </header>
 
-    <main class="projects-main">
+    <main class="contact-main">
       <section class="contact-section" aria-labelledby="contact-heading">
         <header class="section-header">
-          <h2 id="contact-heading">Contact</h2>
+          <h1 id="contact-heading">Contact</h1>
+          <p class="contact-intro">
+            Reach out at
+            <a href="mailto:tony.tang1401@gmail.com">tony.tang1401@gmail.com</a>
+            or send a message below.
+          </p>
         </header>
-        <p class="contact-intro">
-          Reach out at
-          <a href="mailto:tony.tang1401@gmail.com">tony.tang1401@gmail.com</a>
-          or send a message below.
-        </p>
         <p class="contact-success" role="status" hidden>
           Your message was sent. I will get back to you soon.
         </p>
         <form
-          class="contact-form panel-card"
+          class="contact-form"
           action="https://formsubmit.co/tony.tang1401@gmail.com"
           method="POST"
           enctype="multipart/form-data"
@@ -109,22 +115,22 @@
               id="contact-attachment"
               type="file"
               name="attachment"
+              aria-describedby="contact-attachment-hint"
               multiple
             >
-            <p class="contact-field-hint">Up to 10 MB total per message.</p>
+            <p class="contact-field-hint">
+              <span id="contact-attachment-hint" role="status">Up to 10 MB total per message.</span>
+              <button type="button" class="contact-clear-files" hidden>Clear files</button>
+            </p>
           </div>
 
-          <button type="submit" class="contact-submit">Send message</button>
+          <button type="submit" class="button button-primary contact-submit">Send message <span class="arrow" aria-hidden="true"></span></button>
         </form>
       </section>
     </main>
   </div>
+  <script src="../js/site.js"></script>
   <script src="../js/particles.js"></script>
   <script src="../js/contact-form.js"></script>
-  <script>
-    if (window.location.pathname.endsWith("/index.html")) {
-      window.history.replaceState(null, "", window.location.pathname.slice(0, -"/index.html".length) + "/");
-    }
-  </script>
 </body>
 </html>

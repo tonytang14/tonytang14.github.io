@@ -5,16 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Projects | Tony Tang Portfolio</title>
   <link rel="icon" href="../assets/logo.png?v=7" type="image/png">
+  <link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body class="has-particle-background">
   <canvas class="particle-background" aria-hidden="true"></canvas>
   <div class="site-shell">
     <header class="top-banner" aria-label="Portfolio navigation">
-      <a class="brand" href="../index.html">Tony Tang</a>
+      <a class="brand" href="../index.html" aria-label="Tony Tang">
+        <svg class="monogram" viewBox="0 0 44 32" aria-hidden="true" fill="currentColor">
+          <path d="M1 2h20v6h-7v22H8V8H1zm22 0h20v6h-7v22h-6V8h-7z"/>
+        </svg>
+        <span>Tony Tang</span>
+      </a>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="../index.html">About Me</a>
-        <a href="index.html">Projects</a>
+        <a href="index.html" aria-current="page">Projects</a>
         <a href="../resume/index.html">Resume</a>
         <a href="../contact/index.html">Contact</a>
         <a
@@ -35,16 +41,15 @@
       <section id="projects" class="projects-section" aria-labelledby="projects-heading">
         <div class="section-header">
           <p class="section-label">Portfolio</p>
-          <h2 id="projects-heading">Projects</h2>
+          <h1 id="projects-heading">Projects</h1>
         </div>
         <div class="project-grid">
-          <a class="project-card project-link" href="../2008/index.html">
-            <div class="project-image project-image-contain">
-              <img src="../projects/2.008/final.webp" alt="Experience 01 project">
+          <a class="project-card" href="../2008/index.html" aria-labelledby="card-2008">
+            <div class="project-image">
+              <img src="../projects/2.008/final.webp" alt="">
             </div>
-            <div class="project-overlay">
-              <div class="project-body">
-              <h3>Hubba Bubba Yo-yo</h3>
+            <div class="project-body">
+              <h2 id="card-2008">Hubba Bubba Yo-yo</h2>
               <p>
                 Designed and manufactured a functional yo-yo, connecting CAD,
                 mold design, CNC machining, injection molding, thermoforming,
@@ -58,15 +63,13 @@
                 <span>CNC</span>
               </div>
             </div>
-          </div>
           </a>
-          <a class="project-card project-link" href="../2007/index.html">
+          <a class="project-card" href="../2007/index.html" aria-labelledby="card-2007">
             <div class="project-image">
-              <img src="../projects/2.007/final.webp" alt="2.007 Robot project">
+              <img src="../projects/2.007/final.webp" alt="">
             </div>
-            <div class="project-overlay">
-              <div class="project-body">
-              <h3>2.007 Robot</h3>
+            <div class="project-body">
+              <h2 id="card-2007">2.007 Robot</h2>
               <p>
                 Fabricated a competition robot to pull the Oz head
                 and flip levers. Evaluated multiple strategies and concepts
@@ -83,18 +86,16 @@
                 <span>Arduino</span>
               </div>
             </div>
-          </div>
           </a>
-          <a class="project-card project-link" href="../sintef/index.html">
+          <a class="project-card" href="../sintef/index.html" aria-labelledby="card-sintef">
             <div class="project-image">
-              <img src="../projects/sintef/final.png" alt="SINTEF Ocean project">
+              <img src="../projects/sintef/final.png" alt="">
             </div>
-            <div class="project-overlay">
-              <div class="project-body">
-              <h3 class="sintef-project-title">
+            <div class="project-body">
+              <h2 id="card-sintef" class="sintef-project-title">
                 <img class="sintef-project-logo" src="../projects/sintef/logo.png" alt="">
                 SINTEF Ocean
-              </h3>
+              </h2>
               <p>
                 Generated a ROS 2 simulation of the Reach Alpha 5 robotic arm
                 that uses inverse kinematics to move the end effector to
@@ -105,15 +106,13 @@
                 <span>ROS 2</span>
               </div>
             </div>
-          </div>
           </a>
-          <a class="project-card project-link" href="../2671/index.html">
+          <a class="project-card" href="../2671/index.html" aria-labelledby="card-2671">
             <div class="project-image">
-              <img src="../projects/2.671/final.png" alt="Measurements and Instrumentation project">
+              <img src="../projects/2.671/final.png" alt="" loading="lazy">
             </div>
-            <div class="project-overlay">
-              <div class="project-body">
-              <h3>Measurement and Instrumentation</h3>
+            <div class="project-body">
+              <h2 id="card-2671">Measurement and Instrumentation</h2>
               <p>
                 Investigated how bench press grip width affects activation of the
                 chest, shoulders, and triceps. Used surface EMG sensors with
@@ -125,15 +124,13 @@
                 <span>Experiments</span>
               </div>
             </div>
-          </div>
           </a>
-          <a class="project-card project-link" href="../wave-generator/index.html">
+          <a class="project-card" href="../wave-generator/index.html" aria-labelledby="card-wave-generator">
             <div class="project-image">
-              <img src="../projects/UROP1/final.jpeg" alt="Wave Generator Controller project">
+              <img src="../projects/UROP1/final.jpeg" alt="" loading="lazy">
             </div>
-            <div class="project-overlay">
-              <div class="project-body">
-              <h3>Wave Generator Controller</h3>
+            <div class="project-body">
+              <h2 id="card-wave-generator">Wave Generator Controller</h2>
               <p>
                 Designed and built the electronic control system for a portable
                 wave generator, integrating an Arduino Uno, motor driver, and
@@ -144,15 +141,13 @@
                 <span>Electronics</span>
               </div>
             </div>
-          </div>
           </a>
-          <a class="project-card project-link" href="../sul/index.html">
-            <div class="project-image project-image-sul">
-              <img src="../projects/sul/logo.png" alt="S&Uuml;L project">
+          <a class="project-card" href="../sul/index.html" aria-labelledby="card-sul">
+            <div class="project-image">
+              <img src="../projects/sul/logo.png" alt="" loading="lazy">
             </div>
-            <div class="project-overlay">
-              <div class="project-body">
-              <h3>S&Uuml;L</h3>
+            <div class="project-body">
+              <h2 id="card-sul">S&Uuml;L</h2>
               <p>
                 Designed and prototyped machine modules for an automated meal-packaging
                 system, combining mechanical design with electrical controls for food
@@ -167,17 +162,12 @@
                 <span>Prototyping</span>
               </div>
             </div>
-          </div>
           </a>
         </div>
       </section>
     </main>
   </div>
+  <script src="../js/site.js"></script>
   <script src="../js/particles.js"></script>
-  <script>
-    if (window.location.pathname.endsWith("/index.html")) {
-      window.history.replaceState(null, "", window.location.pathname.slice(0, -"/index.html".length) + "/");
-    }
-  </script>
 </body>
 </html>
