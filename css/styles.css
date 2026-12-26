@@ -214,7 +214,7 @@ main {
 .arrow-down { rotate: 90deg; }
 .arrow-back { rotate: 180deg; }
 :is(a, button):hover .arrow { translate: 3px 0; }
-a:hover .arrow-back { translate: -3px 0; }
+:is(a, button):hover .arrow-back { translate: -3px 0; }
 a:hover .arrow-down { translate: 0 2px; }
 
 .section-label {
@@ -277,15 +277,53 @@ a:hover .arrow-down { translate: 0 2px; }
   justify-self: center;
 }
 
+@property --photo-turn {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
 .about-photo {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   aspect-ratio: 4 / 5;
+  transition: --photo-turn .72s cubic-bezier(.45, 0, .2, 1);
+  touch-action: pan-y pinch-zoom;
+}
+
+.about-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 52% 41%;
-  border: clamp(8px, .8vw, 12px) solid #ffffff;
+  background: #fff;
+  border: clamp(8px, .8vw, 12px) solid #fff;
   box-shadow: 0 2px 4px #0703351a, 0 18px 44px -13px #07033540;
   transform: rotate(3.5deg);
-  transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+
+.about-photo .summit-photo { object-position: center bottom; }
+.about-photo img[aria-hidden="true"] { visibility: hidden; }
+
+/* Project each panel's place on the ring into horizontal position and depth. */
+@supports (width: calc(sin(1deg) * 1px)) {
+  .about-photo-wrap:has(.photo-controls:not([hidden])) .about-photo img {
+    --angle: calc(var(--photo-turn, 0deg) + var(--photo-offset));
+    --side: sin(var(--angle));
+    --depth: cos(var(--angle));
+    --front: max(0, var(--depth));
+    visibility: visible;
+    z-index: calc(100 * var(--depth));
+    transform:
+      translate(calc(40% * var(--side)), calc(3% * (var(--depth) - 1)))
+      perspective(1100px)
+      rotate(calc(6deg * var(--side) + 3.5deg * var(--depth)))
+      rotateY(calc(-36deg * var(--side)))
+      scale(calc(.72 + .24 * var(--front) * var(--front) * var(--front)));
+  }
 }
 
 .about-photo-wrap::before, .about-photo-wrap::after {
@@ -309,8 +347,55 @@ a:hover .arrow-down { translate: 0 2px; }
   background-image: url("../assets/gear.svg");
 }
 
-@media (hover: hover) {
-  .about-photo-wrap:hover .about-photo { transform: rotate(1deg) scale(1.015); }
+.photo-controls > button {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  box-shadow: 0 3px 12px #07033512;
+}
+
+.photo-prev { right: calc(100% + 10px); }
+.photo-next { left: calc(100% + 10px); }
+.photo-controls > button:hover { color: var(--primary); border-color: currentColor; }
+.photo-dots {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+}
+
+.photo-dots button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.photo-dots button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--control-line);
+  border-radius: 50%;
+  background: var(--panel);
+}
+
+.photo-dots button:hover::before { border-color: var(--primary); }
+.photo-dots button[aria-current]::before {
+  background: var(--primary);
+  border-color: var(--primary);
 }
 
 /* Work */
@@ -363,6 +448,13 @@ a:hover .arrow-down { translate: 0 2px; }
   background: var(--banner);
   border-radius: var(--radius);
   aspect-ratio: 1.39;
+}
+
+.reelease-project-image { background: #000; }
+/* Center the artwork inside the logo's uneven transparent margins. */
+.reelease-project-image img {
+  translate: -2.55% -1.85%;
+  transform-origin: 52.55% 51.85%;
 }
 
 .project-image::after {
@@ -432,6 +524,7 @@ a:hover .arrow-down { translate: 0 2px; }
   margin-bottom: 40px;
 }
 
+.project-intro .section-label { margin-bottom: 16px; }
 .project-intro h1 { font-size: clamp(2.9rem, 4.9vw, 4.55rem); }
 .project-hero-photo img {
   width: auto;
@@ -548,6 +641,14 @@ a:hover .arrow-down { translate: 0 2px; }
 
 .detail-image-stack .image-zoom-trigger:only-child { max-width: 340px; }
 .detail-download-link, .video-media-frame { width: 100%; }
+iframe.video-media-frame {
+  display: block;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius);
+  background: #000;
+}
+
 .result-yoyos-frame {
   position: relative;
   width: 100%;
@@ -799,7 +900,7 @@ html:has(.zoom-dialog[open]) { overflow: hidden; }
 
 @media (max-width: 1060px) {
   :root { --gutter: 5vw; --header: 74px; }
-  .about-section { grid-template-columns: 1.18fr 1fr; gap: 4%; }
+  .about-section { grid-template-columns: 1.18fr 1fr; }
   .about-photo-wrap { width: 79%; }
   .projects-section .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-section { grid-template-columns: 1fr 1.6fr; gap: 20px 4%; }
